@@ -1,0 +1,20 @@
+{
+  "name": "sqs-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small Amazon SQS producer/consumer sample.",
+  "scripts": {
+    "setup:queue": "node src/create-queue.js",
+    "send": "node src/send-message.js",
+    "receive": "node src/receive-message.js",
+    "consumer": "node src/consumer.js",
+    "purge": "node src/purge-queue.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
