@@ -8,6 +8,13 @@ services:
       DEFAULT_REGION: us-east-1
     volumes:
       - localstack-data:/var/lib/localstack
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
 
 volumes:
   localstack-data:
+  redis-data:

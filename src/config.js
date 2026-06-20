@@ -13,7 +13,8 @@ export const config = {
   region: process.env.AWS_REGION || "us-east-1",
   endpoint: process.env.SQS_ENDPOINT || undefined,
   queueName: process.env.SQS_QUEUE_NAME || "sqs-sample-queue",
-  queueUrl: process.env.SQS_QUEUE_URL || undefined
+  queueUrl: process.env.SQS_QUEUE_URL || undefined,
+  redisUrl: process.env.REDIS_URL || "redis://localhost:6379"
 };
 
 export function createSqsClient() {

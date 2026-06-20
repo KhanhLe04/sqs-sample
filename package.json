@@ -7,12 +7,14 @@
   "scripts": {
     "setup:queue": "node src/create-queue.js",
     "send": "node src/send-message.js",
+    "send:batch": "node src/send-batch.js",
     "receive": "node src/receive-message.js",
     "consumer": "node src/consumer.js",
     "purge": "node src/purge-queue.js"
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "^3.0.0"
+    "@aws-sdk/client-sqs": "^3.0.0",
+    "redis": "^4.7.0"
   },
   "engines": {
     "node": ">=18"
