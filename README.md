@@ -9,6 +9,8 @@ Small Node.js project for learning the core Amazon SQS loop:
 
 This project can run against LocalStack or real AWS. Start with LocalStack unless you specifically need AWS billing, IAM, and network behavior. Learning SQS by burning real cloud resources on day one is usually a weak move.
 
+The scripts use `SQS_QUEUE_URL` when it is set. Otherwise, they look up the queue by `SQS_QUEUE_NAME` and create it only if it does not already exist.
+
 ## Prerequisites
 
 - Node.js 18 or newer
@@ -36,13 +38,11 @@ Start LocalStack:
 docker compose up -d
 ```
 
-Create the queue:
+Optionally verify the queue is ready:
 
 ```bash
 npm run setup:queue
 ```
-
-Copy the printed `SQS_QUEUE_URL=...` value into `.env`.
 
 Send a message:
 
@@ -75,17 +75,16 @@ SQS_QUEUE_NAME=sqs-sample-queue
 SQS_QUEUE_URL=
 ```
 
-Then run:
+Then send a message. The queue is looked up by name and created only if missing:
 
 ```bash
-npm run setup:queue
+npm run send -- "first AWS message"
 ```
-
-Copy the printed `SQS_QUEUE_URL=...` value into `.env`, then use the same send and receive commands.
 
 Your IAM principal needs at least:
 
 - `sqs:CreateQueue`
+- `sqs:GetQueueUrl`
 - `sqs:GetQueueAttributes`
 - `sqs:SendMessage`
 - `sqs:ReceiveMessage`
